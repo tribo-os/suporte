@@ -3,7 +3,7 @@
   "uuid": "aed0a3d6-024a-4f99-afed-716f3a34a443",
   "id": "tribo-os--aed0a3d6024a4f99afed716f3a34a443",
   "nome": "Suporte",
-  "versao": "1.0.0",
+  "versao": "1.0.1",
   "categoria": "Sistema",
   "descricao": "diagnóstico e assistência para o Tribo OS.",
   "licenca": "BSD-2-Clause",

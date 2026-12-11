@@ -1,3 +1,4 @@
+import {globalEventBus} from '/paje-ui/js/core/EventBus.js';
 const api=new URL('/api/apps/',location.href);
 api.port=location.port==='8766'?'8765':'8000';
 const result=document.querySelector('#resultado'),run=document.querySelector('#testar'),copy=document.querySelector('#copiar');
@@ -24,6 +25,16 @@ async function test(){
     await check('Início','service-workspace.files/pastas',d=>Array.isArray(d)?d.length+' itens retornados.':'Formato inesperado da listagem.');
   }finally{run.disabled=false;copy.disabled=false;}
 }
-run.onclick=test;
+let revision=0;
+run.onclick=async()=>{await test();revision++;globalEventBus.emit('suporte:view');};
+globalEventBus.shareView?.({
+  changed:'suporte:view',
+  read:()=>({revision}),
+  apply:async view=>{
+    if(!Number.isSafeInteger(view.revision)||view.revision<0)return;
+    revision=view.revision;
+    if(!run.disabled)await test();
+  }
+});
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(report);document.querySelector('#mensagem').textContent='Diagnóstico copiado.';}catch{document.querySelector('#mensagem').textContent=report;}};
 test();
