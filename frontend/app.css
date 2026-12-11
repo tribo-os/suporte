@@ -1,0 +1,5 @@
+body{background:var(--paje-color-bg);color:var(--paje-color-text);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:44rem;margin:auto;padding:var(--paje-space-6)}
+h1{letter-spacing:-.04em}button,article{border:1px solid var(--paje-color-border);background:var(--paje-color-surface);color:inherit;border-radius:10px}
+button{padding:.6rem .9rem;cursor:pointer}button:first-child{background:var(--paje-color-primary);color:#191919}
+article{padding:1rem;margin-top:1rem}article h2{font-size:1rem;margin:0}article p{margin:.3rem 0 0;overflow-wrap:anywhere}
